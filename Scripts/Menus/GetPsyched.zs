@@ -122,8 +122,8 @@ class GetPsyched : WolfMenu
 	{
 		Super.Init(parent);
 
-		back = TexMan.CheckForTexture("PSYCH", TexMan.Type_Any);
-		statbar = TexMan.CheckForTexture("PSYCHBAR", TexMan.Type_Any);
+		back = GameExtension.GetMenuTexture("PSYCH", TexMan.Type_Any);
+		statbar = GameExtension.GetMenuTexture("PSYCHBAR", TexMan.Type_Any);
 
 		if (Game.IsSoD() && level.levelnum % 100 == 21)
 		{
@@ -151,7 +151,11 @@ class GetPsyched : WolfMenu
 		{
 			if (!GameExtension.Backdrop(0, 0, screen.GetWidth(), screen.GetHeight())) { screen.Dim(0x004040, 1.0, 0, 0, screen.GetWidth(), screen.GetHeight()); }
 
-			if (back)
+			GameExtension ex;
+			String extgame;
+			[ex, extgame] = GameExtension.Current();
+			if (ex && ex.DrawPsyched(extgame, back, statbar, step, curstate > 0)) {}
+			else if (back)
 			{
 				Vector2 size = TexMan.GetScaledSize(back);
 
@@ -430,7 +434,7 @@ class PauseMenu : WolfMenu
 	{
 		Super.Init(parent);
 
-		pausepic = TexMan.CheckForTexture("W_PAUSE", TexMan.Type_Any);
+		pausepic = GameExtension.GetMenuTexture("W_PAUSE", TexMan.Type_Any);
 		if (pausepic) { size = TexMan.GetScaledSize(pausepic); }
 
 		DontDim = true;
