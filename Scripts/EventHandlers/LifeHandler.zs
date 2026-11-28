@@ -257,7 +257,10 @@ class LifeHandler : StaticEventHandler
 			persistent.lives[e.playernumber] = lives[e.playernumber];
 		}
 
-		Level.MakeAutoSave();
+		GameExtension ex;
+		String game;
+		[ex, game] = GameExtension.Current();
+		if (!ex || ex.UseEngineAutosave(game)) { Level.MakeAutoSave(); }
 	}
 
 	override void PlayerDied(PlayerEvent e)
