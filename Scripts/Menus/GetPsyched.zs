@@ -151,7 +151,11 @@ class GetPsyched : WolfMenu
 		{
 			if (!GameExtension.Backdrop(0, 0, screen.GetWidth(), screen.GetHeight())) { screen.Dim(0x004040, 1.0, 0, 0, screen.GetWidth(), screen.GetHeight()); }
 
-			if (back)
+			GameExtension ex;
+			String extgame;
+			[ex, extgame] = GameExtension.Current();
+			if (ex && ex.DrawPsyched(extgame, back, statbar, step, curstate > 0)) {}
+			else if (back)
 			{
 				Vector2 size = TexMan.GetScaledSize(back);
 
