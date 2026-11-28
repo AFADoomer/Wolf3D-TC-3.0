@@ -1421,7 +1421,7 @@ class ParsedMap
 				[t, tile] = TileAt(pos);
 				int a = ActorAt(pos);
 
-				if (a >= 0x01 && a <= 0x16)
+				if (a >= 0x13 && a <= 0x16) // player starts only: games can use codes 1-18 for objects
 				{
 					startspot = sec.centerspot;
 					double angle = 90 - (a - 0x13) * 90;
