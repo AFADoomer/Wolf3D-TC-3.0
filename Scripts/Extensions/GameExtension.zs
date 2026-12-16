@@ -146,6 +146,9 @@ class GameExtension
 	// Draw one of the startup slideshow screens itself
 	virtual ui bool DrawIntroScreen(String game, String which, TextureID tex) { return false; }
 
+	// Draw the Get Psyched picture and its progress bar (step: the bar's length so far) itself
+	virtual ui bool DrawPsyched(String game, TextureID back, TextureID bar, int step, bool showbar) { return false; }
+
 	// Status bar and messages --------------------------------------------------
 
 	// Draw the game's own status bar in place of the TC's

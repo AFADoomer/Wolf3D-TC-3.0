@@ -602,7 +602,9 @@ class IntroSlideshow : WolfMenu
 
 		screen.Dim(0x000000, 1.0, 0, 0, screen.GetWidth(), screen.GetHeight());
 
-		if (current == startup2)
+		if (current == startup && DrawIntroScreen("startup")) {}
+		else if (current == startup2 && DrawIntroScreen("startup2")) {} // an extension's own sign-on, prompt and all
+		else if (current == startup2)
 		{
 			screen.DrawTexture(current, false, 0, 0, DTA_320x200, true);
 
