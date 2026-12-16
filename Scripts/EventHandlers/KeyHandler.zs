@@ -38,6 +38,16 @@ class KeyHandler : EventHandler
 		String extgame;
 		[ex, extgame] = GameExtension.Current();
 		if (ex && ex.InputProcess(extgame, e)) { return true; }
+		if (ex && e.Type == InputEvent.Type_KeyDown && e.KeyScan > 0)
+		{
+			static const String actions[] = { "menu_save", "menu_load", "quicksave", "quickload" };
+			for (int i = 0; i < actions.Size(); i++)
+			{
+				int key1, key2;
+				[key1, key2] = Bindings.GetKeysForCommand(actions[i]);
+				if ((e.KeyScan == key1 || e.KeyScan == key2) && ex.HandleSaveAction(extgame, Name(actions[i]))) { return true; }
+			}
+		}
 		bool stockcheats = !ex || ex.StockCheats(extgame);
 
 		if (e.Type == InputEvent.Type_KeyDown)

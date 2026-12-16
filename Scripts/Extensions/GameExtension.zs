@@ -158,6 +158,15 @@ class GameExtension
 	virtual ui bool ProcessNotify(String game, ClassicStatusBar sb, int printlevel, String text) { return false; }
 	virtual ui bool ProcessMidPrint(String game, ClassicStatusBar sb, String text) { return false; }
 
+	// Saving ------------------------------------------------------------------
+
+	// Intercept a bound menu_save, menu_load, quicksave or quickload action.
+	// True consumes the key. Extensions can also define their own save/load menus.
+	virtual ui bool HandleSaveAction(String game, Name saveAction) { return false; }
+
+	// Keep the TC's level-entry autosave unless the extension manages it.
+	virtual play bool UseEngineAutosave(String game) { return true; }
+
 	// Input -------------------------------------------------------------------
 
 	// Keyboard input in play (cheat keys...); true when handled
